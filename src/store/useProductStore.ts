@@ -125,7 +125,8 @@ export const useProductStore = create<ProductState>((set, get) => ({
         supabaseDown: false,
       });
     } catch (e) {
-      console.error("fetchProducts error:", e);
+      const errMsg = e instanceof Error ? e.message : (e as { message?: string })?.message || String(e);
+      console.warn("fetchProducts fallback triggered:", errMsg);
       // ── Graceful fallback ──────────────────────────────────────────────
       // Use stale session-cache if available, otherwise fall back to the
       // hardcoded initialProducts so the UI still renders something.
